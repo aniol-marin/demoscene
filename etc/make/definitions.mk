@@ -22,5 +22,9 @@ ifeq ($(GENERATOR_NAME),Ninja)
 	BUILD_ALL_FLAG := -k 0
 else ifeq ($(GENERATOR_NAME),Unix Makefiles)
 	BUILD_ALL_FLAG := -k
+else
+	# other build systems are currenty unsupported,
+	# bug may still be valid with no flags at all
+	BUILD_ALL_FLAG :=
 endif
 
