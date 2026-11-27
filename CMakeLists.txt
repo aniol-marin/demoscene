@@ -13,7 +13,7 @@ Expected experimental features:
 Excluded releases:
 - 
 ]]#
-cmake_minimum_required(VERSION 4.5.0..4.5.0)
+cmake_minimum_required(VERSION 4.5.0..4.5.1)
 
 # Pre-project experimental requirements
 set(CMAKE_EXPERIMENTAL_EXPORT_PACKAGE_DEPENDENCIES "1942b4fa-b2c5-4546-9385-83f254070067")

@@ -16,7 +16,7 @@ See current development status at the [project CDash Page](https://my.cdash.org/
 The software is designed to simply compile and run in as many environments as possible, as long as the minimum development requirements are met. Binary distribution is not available at the moment, but its support would be much wider since most of the dependencies are meant to be self contained.
 
 In order to build and launch the project, you will need to successfuly generate it with CMake first.
-Several CMake workflows are valid For example, the simplest one uses a custom target:
+Several CMake workflows are valid. For example, the simplest one uses a single custom target:
 
 $ cmake -S . -B build -G Ninja
 $ cmake --build build -t run_demoscene
@@ -37,7 +37,7 @@ In order to compile it from source extra packages may be needed. At the time of 
 - CMake 4.5.0
   - genarator: Ninja
 - Ninja Build 1.13.2
-- GCC 17.0.0 20260816 (trunk)
+- GCC 17.0.0 20261114 (trunk)
 
 Other toolchains may be possible as long as they support compilation of the used subset of the n5054 c++26 draft, including "import std".
 Feel free to send your own CTest reports in order to expand the verified toolchain list.
