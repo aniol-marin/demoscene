@@ -4,7 +4,9 @@ build*/
 compile_commands.json
 external/
 export/
+gen/
 lib/
 [Tt]esting/
 imgui.ini
 demoscene
+/makefile
