@@ -37,7 +37,8 @@ public:
     ~Timer() = default;
 
     mole_ms GetDeltaTime() const;
-    void SetFPS(std::uint_fast8_t fps);
+    void SetFPS(std::uint_fast8_t fps)
+	   pre(fps > 0 && "cannot set a non-0 fps value");
     void SetEndTime(mole_s mole_s);
     void set_mark();
     void WaitUntilNextFrame();
