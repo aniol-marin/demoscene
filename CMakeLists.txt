@@ -50,6 +50,10 @@ include(CTest)
 	- g++: 17.0
 	- clang++: unknown, not supported at least as of 22.1
 	- MSVC: unsupported, no announcements yet
+- [c++26 n5070 contracts support]
+	- g++: 17.0.0 20261217
+	- clang++: unknown
+	- MSVC: unsupported, no announcements yet
 ]]#
 set(GCC_EXPECTED_VERSION 17.0)
 set(CLANG_EXPECTED_VERSION 24.0)
