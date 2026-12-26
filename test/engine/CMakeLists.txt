@@ -6,6 +6,7 @@ add_subdirectory(pugi_wrapper)
 add_subdirectory(render)
 add_subdirectory(renderables)
 add_subdirectory(sdl_wrapper)
+add_subdirectory(sound)
 add_subdirectory(timeline)
 add_subdirectory(timer)
 

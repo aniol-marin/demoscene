@@ -19,7 +19,8 @@ if(NOT MoleDemo_DisableAllButExperimental)
 		$<TARGET_FILE_DIR:${EXECUTABLE_NAME}>/resources
 	)
 
-	add_custom_target(run_demoscene
+  # Execute the final executable, rebuild if necessary
+  add_custom_target(run_demoscene EXCLUDE_FROM_ALL
 		DEPENDS demoscene
 		WORKING_DIRECTORY $<TARGET_FILE_DIR:demoscene>
 		COMMAND $<TARGET_FILE:demoscene>
