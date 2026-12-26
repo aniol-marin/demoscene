@@ -36,6 +36,15 @@ SCENARIO("Sound")
             {
                 REQUIRE_NOTHROW(std::invoke([&]() -> void { sm.Load("resources/molelofi.mp3"); }));
             }
+            AND_THEN("it should report the right duration")
+            {
+                CHECK(std::invoke(
+                        [&]() -> bool
+                        {
+                            sm.Load("resources/molelofi.mp3");
+                            return sm.GetMusicDuration() == 230;
+                        }));
+            }
         }
     }
 }
