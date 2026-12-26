@@ -304,7 +304,7 @@ full-wipe:
 test-%:
 	make .call_log MESSAGE="testing $(@)"
 	$(CMAKE_BIN) --build $(BUILD_PATH) --target $(@)
-	$(TESTS_RUNTIME_PATH)/$(@)
+	cd ${TESTS_RUNTIME_PATH}; $(TESTS_RUNTIME_PATH)/$(@)
 
 .clean:
 	make .call_log MESSAGE="cleaning build artifacts in $(BUILD_PATH)";

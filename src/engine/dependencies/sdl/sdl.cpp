@@ -14,8 +14,19 @@ namespace SDL
 {
     void SDLManager::Load(std::filesystem::path const& path)
     {
-        audio = MIX_LoadAudio(mixer, path.display_string().c_str(), false);
-        MIX_SetTrackAudio(track, audio);
+        std::filesystem::path full_path{ std::filesystem::current_path() / path };
+        audio = MIX_LoadAudio(mixer, full_path.display_string().c_str(), false);
+
+        if (!audio)
+        {
+            std::cerr << "[ERROR] failed to load audio at [" << full_path.display_string() << "]\n";
+            throw std::exception{};
+        }
+        else if (MIX_SetTrackAudio(track, audio))
+        {
+            std::cerr << "[ERROR] failed to enqueue audio at [" << full_path.display_string() << "]\n";
+            throw std::exception{};
+        }
     }
 
     void SDLManager::Play()
@@ -30,8 +41,10 @@ namespace SDL
 
     seconds SDLManager::GetMusicDuration()
     {
-        return {};
-        return static_cast<seconds>(MIX_GetAudioDuration(audio));
+        auto samples{ MIX_GetAudioDuration(audio) };
+        auto ms_i64{ MIX_AudioFramesToMS(audio, samples) /* / 1000*/ };
+        auto seconds_i64{ ms_i64 / 1000 };
+        return static_cast<seconds>(seconds_i64);
     }
 
     bool SDLManager::Init(const Screen& screen)

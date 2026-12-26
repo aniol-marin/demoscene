@@ -238,11 +238,10 @@ function(manage_dependency_sdl)
 		set(SDLMIXER_TESTS OFF)
 		FetchContent_Declare(
 			SDL_mixer
-			EXCLUDE_FROM_ALL
 			GIT_REPOSITORY https://github.com/libsdl-org/SDL_mixer.git
 			GIT_TAG 72a81869b45e249e8e67102db4e98dd2441f05a1 # 3.2.4
 		)
-		FetchContent_MakeAvailable(SDL3_mixer)
+		FetchContent_MakeAvailable(SDL_mixer)
 		target_compile_options(SDL3_mixer-static PRIVATE -w)
 		mark_as_advanced(FORCE
 			OpusFile_COMPILE_OPTIONS
